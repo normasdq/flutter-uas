@@ -139,7 +139,7 @@ class ProfileScreen extends StatelessWidget {
                     _buildInfoRow(
                       icon: Icons.location_on_outlined,
                       label: 'Alamat',
-                      value: 'Bekasi, Indonesia',
+                      value: 'Kota Bekasi, Jawa Barat, Indonesia',
                     ),
                   ],
                 ),

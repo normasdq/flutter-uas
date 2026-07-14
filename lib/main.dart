@@ -7,6 +7,7 @@ import 'controllers/cart_controller.dart';
 import 'controllers/camera_controller.dart';
 import 'controllers/wishlist_controller.dart';
 import 'screens/splash_screen.dart';
+import 'controllers/checkout_controller.dart';
 import 'screens/home_screen.dart';
 import 'screens/product_detail_screen.dart';
 import 'screens/search_screen.dart';
@@ -42,6 +43,7 @@ class MyApp extends StatelessWidget {
         Get.put(CartController());
         Get.put(AppCameraController());
         Get.put(WishlistController());
+        Get.put(CheckoutController());
       }),
 
       initialRoute: '/splash',

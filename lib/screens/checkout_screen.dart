@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../controllers/cart_controller.dart';
+import '../controllers/checkout_controller.dart';
 import '../theme/app_theme.dart';
 
 class CheckoutScreen extends StatelessWidget {
@@ -14,11 +15,10 @@ class CheckoutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cartController = Get.find<CartController>();
+    final checkoutController = Get.find<CheckoutController>();
     final subtotal = cartController.totalPrice.value;
     final shippingFee = 5.0;
     final grandTotal = subtotal + shippingFee;
-
-    final deliveryLocation = const LatLng(-6.1754, 106.8272);
 
     return Scaffold(
       backgroundColor: AppTheme.primaryDark,
@@ -76,38 +76,43 @@ class CheckoutScreen extends StatelessWidget {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
-                          child: FlutterMap(
-                            options: MapOptions(
-                              initialCenter: deliveryLocation,
-                              initialZoom: 15.0,
-                            ),
-                            children: [
-                              TileLayer(
-                                urlTemplate:
-                                    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                                userAgentPackageName: 'com.example.project_uas',
+                          child: Obx(() {
+                            if (checkoutController.isLoadingLocation.value) {
+                              return const Center(child: CircularProgressIndicator(color: AppTheme.accentCyan));
+                            }
+                            return FlutterMap(
+                              options: MapOptions(
+                                initialCenter: checkoutController.deliveryLocation.value,
+                                initialZoom: 15.0,
                               ),
-                              MarkerLayer(
-                                markers: [
-                                  Marker(
-                                    point: deliveryLocation,
-                                    width: 40,
-                                    height: 40,
-                                    child: const Icon(
-                                      Icons.location_on,
-                                      color: Colors.red,
-                                      size: 40,
+                              children: [
+                                TileLayer(
+                                  urlTemplate:
+                                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                                  userAgentPackageName: 'com.example.project_uas',
+                                ),
+                                MarkerLayer(
+                                  markers: [
+                                    Marker(
+                                      point: checkoutController.deliveryLocation.value,
+                                      width: 40,
+                                      height: 40,
+                                      child: const Icon(
+                                        Icons.location_on,
+                                        color: Colors.red,
+                                        size: 40,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                                  ],
+                                ),
+                              ],
+                            );
+                          }),
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Jl. Medan Merdeka Barat, Jakarta Pusat, DKI Jakarta',
+                        'Lokasi Anda Saat Ini',
                         style: GoogleFonts.poppins(
                           fontSize: 13,
                           color: AppTheme.textMuted,
